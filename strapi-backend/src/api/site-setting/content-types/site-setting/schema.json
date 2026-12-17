@@ -1,0 +1,22 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Settings"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "brandName": { "type": "string", "default": "Stayora", "required": true },
+    "heroHeadline": { "type": "string", "required": true },
+    "heroSubheadline": { "type": "text", "required": true },
+    "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "navigation": { "type": "json" },
+    "editorialStories": { "type": "component", "repeatable": true, "component": "shared.editorial-story" },
+    "contactInfo": { "type": "component", "repeatable": false, "component": "shared.contact-info" },
+    "socialLinks": { "type": "json" },
+    "footerContent": { "type": "text" },
+    "sampleDataNotice": { "type": "text" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_editorial_stories",
+  "info": {
+    "displayName": "Editorial Story",
+    "icon": "book"
+  },
+  "attributes": {
+    "kicker": { "type": "string", "required": true },
+    "title": { "type": "string", "required": true },
+    "summary": { "type": "text", "required": true },
+    "destinationSlug": { "type": "string" },
+    "hotelSlug": { "type": "string" },
+    "readTime": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

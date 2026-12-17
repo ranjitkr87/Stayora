@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_shared_amenity_items",
+  "info": {
+    "displayName": "Amenity Item",
+    "icon": "check"
+  },
+  "attributes": {
+    "label": { "type": "string", "required": true }
+  }
+}

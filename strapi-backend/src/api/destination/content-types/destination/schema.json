@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "destinations",
+  "info": {
+    "singularName": "destination",
+    "pluralName": "destinations",
+    "displayName": "Destination"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "region": { "type": "string", "required": true },
+    "tagline": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "bestSeason": { "type": "string" },
+    "coverImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "coverImagePath": { "type": "string" },
+    "featured": { "type": "boolean", "default": false },
+    "hotels": { "type": "relation", "relation": "oneToMany", "target": "api::hotel.hotel", "mappedBy": "destination" }
+  }
+}

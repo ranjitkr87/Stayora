@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_booking_guest_details",
+  "info": {
+    "displayName": "Guest Details",
+    "icon": "user"
+  },
+  "attributes": {
+    "fullName": { "type": "string", "required": true },
+    "email": { "type": "email", "required": true },
+    "phone": { "type": "string", "required": true },
+    "specialRequests": { "type": "text" }
+  }
+}

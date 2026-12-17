@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_contact_infos",
+  "info": {
+    "displayName": "Contact Info",
+    "icon": "phone"
+  },
+  "attributes": {
+    "email": { "type": "email", "required": true },
+    "phone": { "type": "string", "required": true },
+    "officeAddress": { "type": "string", "required": true },
+    "conciergeHours": { "type": "string" }
+  }
+}

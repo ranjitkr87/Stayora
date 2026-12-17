@@ -1,0 +1,6 @@
+{
+  "name": "Stayora",
+  "description": "Curated hotel discovery and direct reservation platform across India's most distinctive destinations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

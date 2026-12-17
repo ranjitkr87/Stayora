@@ -1,0 +1,17 @@
+$color-ivory: #F7F5F0;
+$color-charcoal: #252923;
+$color-olive: #727C62;
+$color-terracotta: #B77B5C;
+$color-white: #FFFFFF;
+$color-border: rgba(37, 41, 35, 0.12);
+
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+:root {
+  --stayora-ivory: #{$color-ivory};
+  --stayora-charcoal: #{$color-charcoal};
+  --stayora-olive: #{$color-olive};
+  --stayora-terracotta: #{$color-terracotta};
+  --stayora-white: #{$color-white};
+}
