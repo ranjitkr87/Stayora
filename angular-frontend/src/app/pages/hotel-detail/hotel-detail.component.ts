@@ -8,6 +8,7 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   selector: 'stayora-hotel-detail',
   standalone: true,
   imports: [CommonModule, RouterLink],
+  styleUrl: './hotel-detail.component.scss',
   template: `
     <div *ngIf="hotel" class="hotel-profile">
       <header>
@@ -15,6 +16,9 @@ import { StayoraApiService } from '../../services/stayora-api.service';
         <h1>{{ hotel.name }}</h1>
         <p>{{ hotel.address }}</p>
       </header>
+      <div class="hotel-media" *ngIf="hotel.mainImage">
+        <img [src]="api.resolveMediaUrl(hotel.mainImage)" [alt]="hotel.name" />
+      </div>
       <p>{{ hotel.description }}</p>
       <section>
         <h2>Room Categories</h2>
@@ -30,7 +34,7 @@ import { StayoraApiService } from '../../services/stayora-api.service';
 })
 export class HotelDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly api = inject(StayoraApiService);
+  readonly api = inject(StayoraApiService);
   hotel: Hotel | null = null;
 
   ngOnInit(): void {

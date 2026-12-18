@@ -1,0 +1,87 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem);
+}
+
+.confirmation-sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  background: $color-white;
+  border: 1px solid $color-border;
+  padding: clamp(1.75rem, 4vw, 3rem);
+
+  p:first-of-type {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-olive;
+  }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid $color-border;
+    font-family: $font-serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: $color-charcoal;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+    font-size: 0.975rem;
+    color: rgba(37, 41, 35, 0.85);
+  }
+
+  .tabular-nums {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $color-border;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: $color-charcoal;
+  }
+
+  .no-print {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+
+    button {
+      padding: 0.75rem 1.4rem;
+      background: transparent;
+      color: $color-charcoal;
+      border: 1px solid rgba(37, 41, 35, 0.3);
+      font-family: $font-sans;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: $color-ivory;
+      }
+    }
+
+    a {
+      padding: 0.78rem 1.5rem;
+      background: $color-charcoal;
+      color: $color-white;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: $color-terracotta;
+      }
+    }
+  }
+}

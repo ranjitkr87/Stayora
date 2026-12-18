@@ -77,6 +77,33 @@ export default factories.createCoreController('api::booking.booking', ({ strapi 
     return { data: created };
   },
 
+  async findOne(ctx) {
+    const { id } = ctx.params;
+    const populate: ('hotel' | 'roomType' | 'guestDetails')[] = [
+      'hotel',
+      'roomType',
+      'guestDetails',
+    ];
+
+    let booking = await strapi.documents('api::booking.booking').findFirst({
+      filters: { bookingReference: { $eq: String(id) } },
+      populate,
+    });
+
+    if (!booking) {
+      booking = await strapi.documents('api::booking.booking').findOne({
+        documentId: String(id),
+        populate,
+      });
+    }
+
+    if (!booking) {
+      return ctx.notFound('Booking not found.');
+    }
+
+    return { data: booking };
+  },
+
   async checkAvailability(ctx) {
     const { roomTypeId, checkIn, checkOut } = ctx.query;
     if (!roomTypeId || !checkIn || !checkOut) {

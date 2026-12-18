@@ -522,6 +522,7 @@ export interface ApiDestinationDestination extends Struct.CollectionTypeSchema {
 export interface ApiHotelHotel extends Struct.CollectionTypeSchema {
   collectionName: 'hotels';
   info: {
+    description: '';
     displayName: 'Hotel';
     pluralName: 'hotels';
     singularName: 'hotel';
@@ -541,6 +542,7 @@ export interface ApiHotelHotel extends Struct.CollectionTypeSchema {
         'Coastal Villa',
         'Palace Haveli',
         'Boutique Hotel',
+        'Suite King Backwater Island',
       ]
     > &
       Schema.Attribute.Required;

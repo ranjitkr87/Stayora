@@ -1,0 +1,177 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.about-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $color-olive;
+}
+
+.story-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.story-copy {
+  h1 {
+    font-family: $font-serif;
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.06;
+    margin: 0 0 1.25rem;
+    color: $color-charcoal;
+  }
+
+  .lead {
+    margin: 0 0 1.5rem;
+    font-size: 1.025rem;
+    line-height: 1.72;
+    color: rgba(37, 41, 35, 0.82);
+  }
+
+  .notice {
+    margin: 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid $color-border;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: $color-charcoal-muted;
+  }
+}
+
+.story-media {
+  background: $color-sand;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.pillars-section {
+  border-top: 1px solid $color-border;
+  padding-top: clamp(2.5rem, 5vw, 3.75rem);
+
+  h2 {
+    font-family: $font-serif;
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 500;
+    margin: 0 0 2rem;
+    color: $color-charcoal;
+  }
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.pillar-card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  padding: 1.75rem;
+
+  h3 {
+    font-family: $font-serif;
+    font-size: 1.55rem;
+    font-weight: 500;
+    margin: 0 0 0.65rem;
+    color: $color-charcoal;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: $color-charcoal-muted;
+  }
+}
+
+.about-cta {
+  background: $color-white;
+  border: 1px solid $color-border;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  h2 {
+    font-family: $font-serif;
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 500;
+    margin: 0 0 0.35rem;
+    color: $color-charcoal;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: $color-charcoal-muted;
+  }
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+
+  a {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-primary {
+    background: $color-charcoal;
+    color: $color-white;
+
+    &:hover {
+      background: $color-terracotta;
+    }
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(37, 41, 35, 0.28);
+    color: $color-charcoal;
+
+    &:hover {
+      background: $color-ivory;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .story-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

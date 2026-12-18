@@ -8,6 +8,7 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   selector: 'stayora-booking-confirmation',
   standalone: true,
   imports: [CommonModule, RouterLink],
+  styleUrl: './booking-confirmation.component.scss',
   template: `
     <section *ngIf="booking" class="confirmation-sheet">
       <p>Reservation {{ booking.status | titlecase }}</p>

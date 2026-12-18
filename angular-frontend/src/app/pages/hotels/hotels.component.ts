@@ -9,6 +9,7 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   selector: 'stayora-hotels',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  styleUrl: './hotels.component.scss',
   template: `
     <div class="discovery-layout">
       <aside class="filters" [formGroup]="filterForm">
@@ -72,6 +73,8 @@ export class HotelsComponent implements OnInit {
   hotels: Hotel[] = [];
   loading = false;
   error = '';
+  private queryGuests = 0;
+  private queryRooms = 0;
 
   filterForm = this.fb.nonNullable.group({
     destination: [''],
@@ -85,6 +88,11 @@ export class HotelsComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
+      const adults = Number(params['adults'] || 0);
+      const children = Number(params['children'] || 0);
+      this.queryGuests = adults + children;
+      this.queryRooms = Number(params['rooms'] || 0);
+
       this.filterForm.patchValue({
         destination: params['destination'] || '',
         checkIn: params['checkIn'] || '',
@@ -98,15 +106,21 @@ export class HotelsComponent implements OnInit {
     this.loading = true;
     this.error = '';
     const v = this.filterForm.getRawValue();
-    this.api.searchHotels(v).subscribe({
-      next: (res) => {
-        this.hotels = res.data;
-        this.loading = false;
-      },
-      error: (err: Error) => {
-        this.error = err.message;
-        this.loading = false;
-      },
-    });
+    this.api
+      .searchHotels({
+        ...v,
+        guests: this.queryGuests > 0 ? this.queryGuests : undefined,
+        rooms: this.queryRooms > 0 ? this.queryRooms : undefined,
+      })
+      .subscribe({
+        next: (res) => {
+          this.hotels = res.data;
+          this.loading = false;
+        },
+        error: (err: Error) => {
+          this.error = err.message;
+          this.loading = false;
+        },
+      });
   }
 }

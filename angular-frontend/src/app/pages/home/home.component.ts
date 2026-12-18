@@ -9,6 +9,7 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   selector: 'stayora-home',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  styleUrl: './home.component.scss',
   template: `
     <section class="hero">
       <div class="hero-copy">

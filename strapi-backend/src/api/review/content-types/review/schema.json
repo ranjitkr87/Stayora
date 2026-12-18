@@ -6,14 +6,39 @@
     "pluralName": "reviews",
     "displayName": "Review"
   },
-  "options": { "draftAndPublish": true },
+  "options": {
+    "draftAndPublish": true
+  },
   "attributes": {
-    "hotel": { "type": "relation", "relation": "manyToOne", "target": "api::hotel.hotel", "inversedBy": "reviews" },
-    "guestName": { "type": "string", "required": true },
-    "originCity": { "type": "string" },
-    "rating": { "type": "integer", "required": true, "min": 1, "max": 5 },
-    "title": { "type": "string" },
-    "reviewContent": { "type": "text", "required": true },
-    "reviewDate": { "type": "date", "required": true }
+    "hotel": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::hotel.hotel",
+      "inversedBy": "reviews"
+    },
+    "guestName": {
+      "type": "string",
+      "required": true
+    },
+    "originCity": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 5
+    },
+    "title": {
+      "type": "string"
+    },
+    "reviewContent": {
+      "type": "text",
+      "required": true
+    },
+    "reviewDate": {
+      "type": "date",
+      "required": true
+    }
   }
 }

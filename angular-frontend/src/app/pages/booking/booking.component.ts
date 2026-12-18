@@ -16,6 +16,7 @@ function dateRangeValidator(group: AbstractControl): ValidationErrors | null {
   selector: 'stayora-booking',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
+  styleUrl: './booking.component.scss',
   template: `
     <div *ngIf="room" class="booking-shell">
       <h1>Reserve {{ room.name }}</h1>
