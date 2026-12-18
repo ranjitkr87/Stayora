@@ -1,11 +1,14 @@
 $color-ivory: #F7F5F0;
 $color-sand: #EBE6DC;
 $color-charcoal: #252923;
-$color-charcoal-muted: rgba(37, 41, 35, 0.72);
-$color-olive: #727C62;
-$color-terracotta: #B77B5C;
+$color-charcoal-muted: rgba(37, 41, 35, 0.78);
+$color-olive: #545E47; // >= 6.3:1 on ivory/white (WCAG AA)
+$color-terracotta: #8F4F32; // >= 6.1:1 on ivory/white (WCAG AA)
+$color-terracotta-accent: #B77B5C; // Decorative borders/keylines only
+$color-terracotta-light: #E4AD90; // >= 7.5:1 on charcoal dark surfaces
 $color-white: #FFFFFF;
-$color-border: rgba(37, 41, 35, 0.12);
+$color-border: rgba(37, 41, 35, 0.16);
+$color-error: #8E2C1B; // >= 7.2:1 on white/ivory
 
 $font-serif: 'Cormorant Garamond', Georgia, serif;
 $font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;

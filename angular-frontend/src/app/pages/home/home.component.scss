@@ -18,7 +18,7 @@
       180deg,
       rgba(37, 41, 35, 0.24) 0%,
       rgba(37, 41, 35, 0.48) 52%,
-      rgba(28, 31, 26, 0.78) 100%
+      rgba(28, 31, 26, 0.8) 100%
     ),
     url('../../../assets/hero-sanctuary.jpg'),
     url('http://localhost:1337/uploads/hero-sanctuary.jpg');
@@ -36,11 +36,11 @@
     content: 'Curated Hospitality Portfolio';
     display: block;
     font-family: $font-sans;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(247, 245, 240, 0.86);
+    color: rgba(247, 245, 240, 0.92);
     margin-bottom: 0.85rem;
   }
 
@@ -53,7 +53,7 @@
     margin: 0 0 1rem;
     max-width: 15ch;
     color: $color-ivory;
-    text-shadow: 0 2px 24px rgba(18, 20, 16, 0.35);
+    text-shadow: 0 2px 24px rgba(18, 20, 16, 0.42);
   }
 
   p {
@@ -61,7 +61,7 @@
     line-height: 1.65;
     max-width: 52ch;
     margin: 0;
-    color: rgba(247, 245, 240, 0.9);
+    color: rgba(247, 245, 240, 0.94);
   }
 }
 
@@ -69,49 +69,70 @@
   width: 100%;
   max-width: 1240px;
   background: $color-white;
-  border: 1px solid rgba(37, 41, 35, 0.14);
+  border: 1px solid rgba(37, 41, 35, 0.16);
   box-shadow: 0 22px 48px rgba(18, 20, 16, 0.22);
   display: grid;
-  grid-template-columns: 1.85fr 1fr 1fr 0.65fr 0.65fr 0.65fr auto;
+  grid-template-columns: 1.9fr 1.05fr 1.05fr 0.65fr 0.65fr 0.65fr auto;
   align-items: stretch;
 
-  input {
-    width: 100%;
-    min-width: 0;
-    border: none;
+  .search-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.7rem 0.95rem 0.65rem;
     border-right: 1px solid $color-border;
-    padding: 1.05rem 0.95rem;
-    font-family: $font-sans;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: $color-charcoal;
-    background: transparent;
+    min-width: 0;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 
-    &::placeholder {
-      color: rgba(37, 41, 35, 0.48);
-      font-weight: 400;
-    }
-
-    &:focus {
-      outline: none;
-      background: rgba(247, 245, 240, 0.65);
+    &:focus-within {
+      background: rgba(247, 245, 240, 0.72);
       box-shadow: inset 0 -2px 0 $color-olive;
     }
-  }
 
-  input[type='number'] {
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+    label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: $color-olive;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      padding: 0.15rem 0;
+      font-family: $font-sans;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: $color-charcoal;
+      background: transparent;
+
+      &::placeholder {
+        color: rgba(37, 41, 35, 0.64);
+        font-weight: 400;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    input[type='number'] {
+      font-variant-numeric: tabular-nums;
+    }
   }
 
   button[type='submit'] {
     border: none;
+    min-height: 52px;
     background: $color-charcoal;
     color: $color-white;
-    padding: 1.05rem 1.75rem;
+    padding: 1rem 1.85rem;
     font-family: $font-sans;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     white-space: nowrap;
@@ -218,9 +239,9 @@ article.card {
   .meta {
     padding: 1.25rem 1.5rem 0;
     margin: 0 0 0.35rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: $color-olive;
   }
@@ -246,64 +267,66 @@ article.card {
   .rating {
     padding: 0 1.5rem;
     margin: 0 0 0.85rem;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: $color-terracotta;
   }
 
   a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     align-self: flex-start;
-    margin: 0.5rem 1.5rem 1.5rem;
-    padding-bottom: 0.15rem;
+    margin: 0.25rem 1.5rem 1.25rem;
     font-size: 0.875rem;
     font-weight: 500;
     color: $color-charcoal;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(37, 41, 35, 0.35);
-    transition: color 0.2s ease, border-color 0.2s ease;
+    text-decoration: underline;
+    text-decoration-color: rgba(37, 41, 35, 0.45);
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
 
     &:hover {
       color: $color-terracotta;
-      border-color: $color-terracotta;
+      text-decoration-color: $color-terracotta;
     }
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .search-panel {
     grid-template-columns: repeat(6, minmax(0, 1fr));
 
-    input {
+    .search-field {
       border-right: 1px solid $color-border;
       border-bottom: 1px solid $color-border;
     }
 
-    input:first-of-type {
+    .search-field--wide {
       grid-column: span 6;
       border-right: none;
     }
 
-    input[type='date'] {
+    .search-field:nth-of-type(2),
+    .search-field:nth-of-type(3) {
       grid-column: span 3;
     }
 
-    input:nth-of-type(3) {
+    .search-field:nth-of-type(3) {
       border-right: none;
     }
 
-    input[type='number'] {
+    .search-field--compact {
       grid-column: span 2;
     }
 
-    input:nth-of-type(6) {
+    .search-field:nth-of-type(6) {
       border-right: none;
     }
 
     button[type='submit'] {
       grid-column: span 6;
       width: 100%;
-      padding: 1rem 1.5rem;
     }
   }
 
@@ -318,16 +341,8 @@ article.card {
     min-height: 480px;
   }
 
-  .search-panel {
-    input[type='date'] {
-      padding: 0.9rem 0.65rem;
-      font-size: 0.85rem;
-    }
-
-    input[type='number'] {
-      padding: 0.9rem 0.5rem;
-      font-size: 0.85rem;
-    }
+  .search-panel .search-field {
+    padding: 0.65rem 0.7rem;
   }
 
   .grid {

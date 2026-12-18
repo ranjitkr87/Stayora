@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SeoService } from '../../services/seo.service';
 import { StayoraApiService } from '../../services/stayora-api.service';
 
 @Component({
@@ -10,10 +11,10 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   styleUrl: './about.component.scss',
   template: `
     <div class="about-page">
-      <section class="story-hero">
+      <section class="story-hero" aria-labelledby="about-heading">
         <div class="story-copy">
           <p class="eyebrow">About Stayora</p>
-          <h1>Hospitality measured by stillness, craft, and place</h1>
+          <h1 id="about-heading">Hospitality measured by stillness, craft, and place</h1>
           <p class="lead">
             Stayora was conceived for travellers who choose destinations around architecture, landscape, and quiet rhythm rather than star ratings alone. From misty tea estates in Munnar to backwater sanctuaries in Alleppey and rainforest lodges in Wayanad, our collection highlights intimate properties where materials age gracefully and hospitality feels unscripted.
           </p>
@@ -26,13 +27,14 @@ import { StayoraApiService } from '../../services/stayora-api.service';
           <img
             [src]="api.resolveMediaUrl('/uploads/hotel-kochi-heritage.jpg')"
             alt="Sunlit heritage courtyard arches and tranquil pool"
+            decoding="async"
           />
         </div>
       </section>
 
-      <section class="pillars-section">
+      <section class="pillars-section" aria-labelledby="pillars-heading">
         <p class="eyebrow">Our Curation</p>
-        <h2>Three standards every property meets</h2>
+        <h2 id="pillars-heading">Three standards every property meets</h2>
         <div class="pillars-grid">
           <article class="pillar-card">
             <h3>Architectural Proportion</h3>
@@ -55,9 +57,9 @@ import { StayoraApiService } from '../../services/stayora-api.service';
         </div>
       </section>
 
-      <section class="about-cta">
+      <section class="about-cta" aria-labelledby="about-cta-heading">
         <div>
-          <h2>Planning a route or private stay?</h2>
+          <h2 id="about-cta-heading">Planning a route or private stay?</h2>
           <p>
             Explore our curated portfolio or write directly to our travel desk for tailored recommendations.
           </p>
@@ -70,6 +72,32 @@ import { StayoraApiService } from '../../services/stayora-api.service';
     </div>
   `,
 })
-export class AboutComponent {
+export class AboutComponent implements OnInit {
   readonly api = inject(StayoraApiService);
+  private readonly seo = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'About Us — Stayora',
+      description:
+        'Learn how Stayora curates independent heritage houses, misty highland estates, and coastal villas for architectural proportion and stillness.',
+      path: '/about',
+      image: '/uploads/hotel-kochi-heritage.jpg',
+      imageAlt: 'Sunlit heritage courtyard arches and tranquil pool',
+      structuredData: [
+        {
+          '@type': 'AboutPage',
+          name: 'About Stayora',
+          url: '/about',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+            { '@type': 'ListItem', position: 2, name: 'About Us', item: '/about' },
+          ],
+        },
+      ],
+    });
+  }
 }

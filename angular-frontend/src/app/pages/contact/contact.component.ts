@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { SeoService } from '../../services/seo.service';
 import { StayoraApiService } from '../../services/stayora-api.service';
 
 @Component({
@@ -9,11 +10,11 @@ import { StayoraApiService } from '../../services/stayora-api.service';
   imports: [CommonModule, ReactiveFormsModule],
   styleUrl: './contact.component.scss',
   template: `
-    <section class="contact-page">
+    <section class="contact-page" aria-labelledby="contact-heading">
       <div class="contact-grid">
         <div class="contact-info">
           <p class="eyebrow">Concierge &amp; Inquiries</p>
-          <h1>Speak with our travel desk</h1>
+          <h1 id="contact-heading">Speak with our travel desk</h1>
           <p class="lead">
             Whether planning a multi-stop route between Munnar, Alleppey, and Wayanad or arranging a private family buyout, our desk responds within one business day.
           </p>
@@ -42,15 +43,39 @@ import { StayoraApiService } from '../../services/stayora-api.service';
           <h2>Send us a note</h2>
           <label>
             Full Name *
-            <input formControlName="name" placeholder="Ananya Menon" />
+            <input
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Ananya Menon"
+              [attr.aria-invalid]="isInvalid('name')"
+              aria-describedby="contact-name-err"
+            />
+            <span id="contact-name-err" class="field-error" *ngIf="isInvalid('name')">
+              Please enter your name (at least 2 characters).
+            </span>
           </label>
           <label>
             Email *
-            <input type="email" formControlName="email" placeholder="you@example.com" />
+            <input
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              [attr.aria-invalid]="isInvalid('email')"
+              aria-describedby="contact-email-err"
+            />
+            <span id="contact-email-err" class="field-error" *ngIf="isInvalid('email')">
+              Please enter a valid email address.
+            </span>
           </label>
           <label>
             Phone
-            <input formControlName="phone" placeholder="+91 98..." />
+            <input
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              placeholder="+91 98..."
+            />
           </label>
           <label>
             Topic
@@ -66,15 +91,20 @@ import { StayoraApiService } from '../../services/stayora-api.service';
             <textarea
               formControlName="message"
               placeholder="Tell us about your travel dates, preferred region, or question..."
+              [attr.aria-invalid]="isInvalid('message')"
+              aria-describedby="contact-msg-err"
             ></textarea>
+            <span id="contact-msg-err" class="field-error" *ngIf="isInvalid('message')">
+              Please include at least 10 characters so our concierge can assist you.
+            </span>
           </label>
 
-          <p *ngIf="submitted" class="success">
+          <p *ngIf="submitted" class="success" role="status" aria-live="polite">
             Your inquiry has been received by our concierge team. We will reply within one business day.
           </p>
-          <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+          <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
 
-          <button type="submit" [disabled]="contactForm.invalid || submitting">
+          <button type="submit" [disabled]="submitting" [attr.aria-busy]="submitting">
             {{ submitting ? 'Sending...' : 'Send Message' }}
           </button>
         </form>
@@ -82,9 +112,10 @@ import { StayoraApiService } from '../../services/stayora-api.service';
     </section>
   `,
 })
-export class ContactComponent {
+export class ContactComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(StayoraApiService);
+  private readonly seo = inject(SeoService);
 
   submitted = false;
   submitting = false;
@@ -98,8 +129,40 @@ export class ContactComponent {
     message: ['', [Validators.required, Validators.minLength(10)]],
   });
 
+  ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'Contact Us — Stayora',
+      description:
+        'Reach Stayora concierge for itinerary planning, private estate buyouts, property partnerships, or booking assistance.',
+      path: '/contact',
+      structuredData: [
+        {
+          '@type': 'ContactPage',
+          name: 'Contact Stayora Concierge',
+          url: '/contact',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+            { '@type': 'ListItem', position: 2, name: 'Contact Us', item: '/contact' },
+          ],
+        },
+      ],
+    });
+  }
+
+  isInvalid(controlName: string): boolean {
+    const ctrl = this.contactForm.get(controlName);
+    return Boolean(ctrl && ctrl.invalid && (ctrl.dirty || ctrl.touched));
+  }
+
   submitInquiry(): void {
-    if (this.contactForm.invalid) return;
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      this.errorMessage = 'Please complete the highlighted fields before sending your inquiry.';
+      return;
+    }
     this.submitting = true;
     this.submitted = false;
     this.errorMessage = '';

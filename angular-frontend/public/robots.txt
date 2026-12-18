@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /booking
+Disallow: /booking-confirmation
+
+Sitemap: /sitemap.xml

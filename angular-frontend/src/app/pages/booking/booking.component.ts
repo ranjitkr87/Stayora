@@ -1,8 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Hotel, RoomType } from '../../models/stayora.models';
+import { SeoService } from '../../services/seo.service';
 import { StayoraApiService } from '../../services/stayora-api.service';
 
 function dateRangeValidator(group: AbstractControl): ValidationErrors | null {
@@ -18,27 +25,110 @@ function dateRangeValidator(group: AbstractControl): ValidationErrors | null {
   imports: [CommonModule, ReactiveFormsModule],
   styleUrl: './booking.component.scss',
   template: `
-    <div *ngIf="room" class="booking-shell">
-      <h1>Reserve {{ room.name }}</h1>
-      <p *ngIf="hotel">{{ hotel.name }} · {{ hotel.address }}</p>
+    <div class="booking-shell">
+      <p *ngIf="loading" class="status-msg" aria-live="polite">Loading reservation details...</p>
 
-      <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()" novalidate>
-        <label>Check-in <input type="date" formControlName="checkIn" /></label>
-        <label>Check-out <input type="date" formControlName="checkOut" /></label>
-        <label>Adults <input type="number" min="1" formControlName="adults" /></label>
-        <label>Children <input type="number" min="0" formControlName="children" /></label>
-        <label>Rooms <input type="number" min="1" formControlName="roomsCount" /></label>
+      <ng-container *ngIf="room">
+        <h1>Reserve {{ room.name }}</h1>
+        <p *ngIf="hotel">{{ hotel.name }} · {{ hotel.address }}</p>
 
-        <label>Full Name <input formControlName="guestName" /></label>
-        <label>Email <input type="email" formControlName="guestEmail" /></label>
-        <label>Phone <input formControlName="guestPhone" /></label>
-        <label>Special Requests <textarea formControlName="specialRequests"></textarea></label>
+        <form [formGroup]="bookingForm" (ngSubmit)="submitBooking()" novalidate>
+          <label>
+            Check-in *
+            <input
+              type="date"
+              formControlName="checkIn"
+              [attr.aria-invalid]="isInvalid('checkIn')"
+              aria-describedby="checkin-err"
+            />
+            <span id="checkin-err" class="field-error" *ngIf="isInvalid('checkIn')">
+              Please choose a check-in date.
+            </span>
+          </label>
+          <label>
+            Check-out *
+            <input
+              type="date"
+              formControlName="checkOut"
+              [attr.aria-invalid]="isInvalid('checkOut') || hasDateRangeError()"
+              aria-describedby="checkout-err"
+            />
+            <span id="checkout-err" class="field-error" *ngIf="isInvalid('checkOut') || hasDateRangeError()">
+              {{ hasDateRangeError() ? 'Check-out must be after check-in.' : 'Please choose a check-out date.' }}
+            </span>
+          </label>
+          <label>
+            Adults *
+            <input
+              type="number"
+              min="1"
+              formControlName="adults"
+              [attr.aria-invalid]="isInvalid('adults')"
+            />
+          </label>
+          <label>
+            Children
+            <input type="number" min="0" formControlName="children" />
+          </label>
+          <label>
+            Rooms *
+            <input
+              type="number"
+              min="1"
+              formControlName="roomsCount"
+              [attr.aria-invalid]="isInvalid('roomsCount')"
+            />
+          </label>
 
-        <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
-        <button type="submit" [disabled]="submitting || bookingForm.invalid">
-          {{ submitting ? 'Confirming reservation...' : 'Confirm Reservation' }}
-        </button>
-      </form>
+          <label>
+            Full Name *
+            <input
+              formControlName="guestName"
+              autocomplete="name"
+              [attr.aria-invalid]="isInvalid('guestName')"
+              aria-describedby="name-err"
+            />
+            <span id="name-err" class="field-error" *ngIf="isInvalid('guestName')">
+              Enter the primary guest's full name (at least 2 characters).
+            </span>
+          </label>
+          <label>
+            Email *
+            <input
+              type="email"
+              formControlName="guestEmail"
+              autocomplete="email"
+              [attr.aria-invalid]="isInvalid('guestEmail')"
+              aria-describedby="email-err"
+            />
+            <span id="email-err" class="field-error" *ngIf="isInvalid('guestEmail')">
+              Enter a valid email address for your itinerary.
+            </span>
+          </label>
+          <label>
+            Phone *
+            <input
+              type="tel"
+              formControlName="guestPhone"
+              autocomplete="tel"
+              [attr.aria-invalid]="isInvalid('guestPhone')"
+              aria-describedby="phone-err"
+            />
+            <span id="phone-err" class="field-error" *ngIf="isInvalid('guestPhone')">
+              Enter a valid contact phone number (at least 7 digits).
+            </span>
+          </label>
+          <label>
+            Special Requests
+            <textarea formControlName="specialRequests"></textarea>
+          </label>
+
+          <p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+          <button type="submit" [disabled]="submitting" [attr.aria-busy]="submitting">
+            {{ submitting ? 'Confirming reservation...' : 'Confirm Reservation' }}
+          </button>
+        </form>
+      </ng-container>
     </div>
   `,
 })
@@ -47,9 +137,11 @@ export class BookingComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(StayoraApiService);
+  private readonly seo = inject(SeoService);
 
   room: RoomType | null = null;
   hotel: Hotel | null = null;
+  loading = true;
   submitting = false;
   errorMessage = '';
 
@@ -69,15 +161,49 @@ export class BookingComponent implements OnInit {
   );
 
   ngOnInit(): void {
+    this.seo.updatePageSeo({
+      title: 'Complete Reservation — Stayora',
+      description: 'Complete your direct room reservation on Stayora.',
+      path: this.router.url,
+      noindex: true,
+    });
+
     const roomId = Number(this.route.snapshot.paramMap.get('roomId'));
-    this.api.getRoomById(roomId).subscribe((res) => {
-      this.room = res;
-      this.hotel = res.hotel;
+    this.api.getRoomById(roomId).subscribe({
+      next: (res) => {
+        this.room = res;
+        this.hotel = res.hotel;
+        this.loading = false;
+      },
+      error: (err: Error) => {
+        this.errorMessage = err.message;
+        this.loading = false;
+      },
     });
   }
 
+  isInvalid(controlName: string): boolean {
+    const ctrl = this.bookingForm.get(controlName);
+    return Boolean(ctrl && ctrl.invalid && (ctrl.dirty || ctrl.touched));
+  }
+
+  hasDateRangeError(): boolean {
+    const checkOutCtrl = this.bookingForm.get('checkOut');
+    return Boolean(
+      this.bookingForm.hasError('invalidDateRange') &&
+        checkOutCtrl &&
+        (checkOutCtrl.dirty || checkOutCtrl.touched)
+    );
+  }
+
   submitBooking(): void {
-    if (!this.room || this.bookingForm.invalid) return;
+    if (!this.room) return;
+    if (this.bookingForm.invalid) {
+      this.bookingForm.markAllAsTouched();
+      this.errorMessage = 'Please review the highlighted reservation details before confirming.';
+      return;
+    }
+
     const v = this.bookingForm.getRawValue();
     if (v.adults + v.children > this.room.maxOccupancy * v.roomsCount) {
       this.errorMessage = `Maximum occupancy is ${this.room.maxOccupancy * v.roomsCount} guests.`;
