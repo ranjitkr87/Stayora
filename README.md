@@ -92,3 +92,4 @@ Strapi-specific variables (`APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TR
 - `POST /api/contact-inquiries` — Persists contact form submissions
 - `POST /api/property-inquiries` — Persists partner property submissions
 - `POST /api/newsletter` — Saves newsletter subscriptions
+- 
